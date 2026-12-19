@@ -1,0 +1,26 @@
+.schedule-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem 1rem; }
+.schedule-toolbar label { min-width: 10rem; flex: 0 1 auto; }
+.schedule-calendar[data-range="week"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.schedule-calendar-day {
+  display: grid; align-content: start; gap: .5rem; min-width: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-md); padding: .65rem; background: var(--canvas);
+}
+.schedule-calendar-day[aria-current="date"] { border-color: var(--action); }
+.schedule-visit {
+  display: grid; gap: .32rem; min-height: 44px; padding: .6rem; min-width: 0; overflow-wrap: anywhere;
+  border-left: 2px solid var(--action); border-radius: var(--radius-sm); background: var(--surface); color: var(--text);
+}
+.schedule-visit:hover strong { text-decoration: underline; }
+.schedule-visit:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.schedule-visit > span:not(.clinical-badge), .schedule-breaks { color: var(--text-muted); font-size: .84rem; }
+.schedule-breaks { list-style: none; padding: 0; margin: 0; }
+.schedule-form-times {
+  display: grid; gap: .65rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+.schedule-form-times .ds-control { min-width: 0; }
+.schedule-break-row { display: grid; gap: .45rem; }
+.schedule-break-row .ds-button { justify-self: start; }
+@media (min-width: 90rem) {
+  .schedule-calendar[data-range="week"] { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}

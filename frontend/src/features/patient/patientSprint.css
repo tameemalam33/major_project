@@ -1,0 +1,11 @@
+.sprint-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; min-width: 0; }
+.sprint-chart-scale { display: flex; flex-direction: column; justify-content: space-between; font-size: .8rem; }
+.sprint-chart-plot { position: relative; height: 10rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--accent-quiet); }
+.sprint-chart-dot { position: absolute; width: .62rem; height: .62rem; border-radius: 50%; transform: translate(-50%, 50%); background: var(--action); }
+.sprint-chart-dot[data-second="true"] { background: var(--success); }
+.sprint-chart-legend { display: flex; gap: 1rem; flex-wrap: wrap; }
+.sprint-chart-legend span::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-inline-end: .4rem; border-radius: 50%; background: var(--action); }
+.sprint-chart-legend span + span::before { background: var(--success); }
+.clinical .clinical-checkbox { display: flex; align-items: start; gap: .45rem; }
+.sprint-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .45rem 1rem; }
+.sprint-bar progress { width: 100%; grid-column: 1 / -1; accent-color: var(--action); }

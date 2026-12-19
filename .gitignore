@@ -1,0 +1,65 @@
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+*.env
+!.env.example
+*.local
+
+# ==============================
+# Python & Django
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+!frontend/src/lib/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+env/
+venv/
+ENV/
+*.sqlite3
+*.sqlite3-journal
+*.log
+local_settings.py
+staticfiles/
+
+# ==============================
+# Node.js & Frontend
+# ==============================
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+.oxlint-cache
+
+# ==============================
+# IDE & System files
+# ==============================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+desktop.ini

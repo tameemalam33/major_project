@@ -1,0 +1,28 @@
+.patient-booking { display: grid; gap: 1.15rem; align-items: start; }
+.patient-booking .patient-panel-heading { margin-bottom: 1.3rem; }
+.patient-booking .booking-fields, .patient-time-slots { border: 0; padding: 0; margin-inline: 0; min-inline-size: 0; }
+.patient-booking .booking-wide { grid-column: 1 / -1; }
+.patient-time-slots { margin-top: 1.2rem; }
+.patient-time-slots legend { font-weight: 700; font-size: .875rem; margin-bottom: .5rem; }
+.patient-time-slots > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.patient-time-slots label { position: relative; cursor: pointer; }
+.patient-time-slots input { position: absolute; opacity: 0; inset: 0; cursor: inherit; margin: 0; }
+.patient-time-slots label > span {
+  min-height: 44px; display: grid; align-content: center; text-align: center;
+  padding: .38rem .65rem; background: var(--surface); border: 1px solid var(--control-border); border-radius: .5rem;
+  font-size: .87rem;
+}
+.patient-time-slots input:checked + span { background: var(--accent-soft); border-color: var(--action); color: var(--action); font-weight: 700; }
+.patient-time-slots input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 3px; }
+.patient-time-slots label[data-unavailable="true"] > span { background: var(--canvas); color: var(--text-muted); }
+.patient-time-slots label[data-unavailable="true"] { cursor: default; }
+.patient-time-slots small { font-size: .71rem; }
+.booking-summary-items { list-style: none; padding: 0; margin: .85rem 0; }
+.booking-summary-items li { display: flex; align-items: center; gap: .5rem; padding: .25rem 0; }
+.booking-summary-items svg { color: var(--action); flex-shrink: 0; }
+.booking-summary-fee { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding: .8rem 0; border-block: 1px solid var(--border); }
+.booking-submit { width: 100%; margin-top: .65rem; }
+@media (min-width: 64rem) {
+  .patient-booking { grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr); }
+  .booking-summary { position: sticky; top: 5rem; }
+}

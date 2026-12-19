@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light;
+  --surface: #fff;
+  --surface-raised: #fff;
+  --canvas: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --accent-soft: #e0f2fe;
+  --accent-quiet: #f0f9ff;
+  --accent-decoration: #0ea5e9;
+  --action: #0369a1;
+  --action-hover: #075985;
+  --on-action: #fff;
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --control-border: #8292a7;
+  --success: #166534;
+  --success-surface: #f0fdf4;
+  --warning: #854d0e;
+  --warning-surface: #fefce8;
+  --error: #b91c1c;
+  --error-surface: #fef2f2;
+  --info: #075985;
+  --info-surface: #f0f9ff;
+  --focus: #0369a1;
+  --backdrop: rgb(15 23 42 / 46%);
+  --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-title: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-sm: .5rem;
+  --radius-md: .75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 6%);
+  --shadow-overlay: 0 12px 32px rgb(15 23 42 / 14%);
+  --time-fast: 120ms;
+  --time-normal: 180ms;
+  /* Match the viewport-based queries in workspace.css. */
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 64rem;
+  --layer-sticky: 10;
+  --layer-menu: 20;
+  --layer-toast: 30;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #111c2e;
+  --surface-raised: #17253b;
+  --canvas: #0b1220;
+  --surface-hover: #203049;
+  --accent-soft: #153650;
+  --accent-quiet: #102c42;
+  --accent-decoration: #38bdf8;
+  --action: #7dd3fc;
+  --action-hover: #bae6fd;
+  --on-action: #08243a;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #a5b4c8;
+  --border: #293c56;
+  --control-border: #8292a7;
+  --success: #86efac;
+  --success-surface: #123326;
+  --warning: #fde68a;
+  --warning-surface: #392c13;
+  --error: #fecaca;
+  --error-surface: #421c26;
+  --info: #bae6fd;
+  --info-surface: #12304a;
+  --focus: #7dd3fc;
+}
+
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  font: 650 var(--text-sm)/1.4 var(--font-ui);
+  text-decoration: none;
+  transition: background-color var(--time-fast), transform var(--time-fast);
+}
+.ds-button.primary { background: var(--action); color: var(--on-action); }
+.ds-button.primary:hover:enabled { background: var(--action-hover); }
+.ds-button.secondary { background: var(--accent-quiet); color: var(--info); }
+.ds-button.outline { border-color: var(--control-border); }
+.ds-button.ghost, .ds-button.outline { background: var(--surface); color: var(--text); }
+.ds-button.destructive { color: var(--error); background: var(--error-surface); }
+.ds-button:is(.secondary, .ghost, .outline, .destructive):hover:enabled { background: var(--surface-hover); }
+.ds-button.icon { width: 44px; padding: 0; flex: 0 0 auto; }
+.ds-button:active:enabled { transform: translateY(1px); }
+.ds-button:disabled { cursor: default; opacity: .65; }
+.ds-control {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+}
+.ds-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.ds-skeleton {
+  background: linear-gradient(105deg, var(--surface-hover) 20%, var(--accent-quiet) 48%, var(--surface-hover) 76%);
+  background-size: 220% 100%;
+  border-radius: var(--radius-sm);
+  animation: ds-shimmer 1.6s linear infinite;
+}
+.ds-spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ds-spin .75s linear infinite;
+}
+@keyframes ds-shimmer { to { background-position: -220% 0; } }
+@keyframes ds-spin { to { transform: rotate(1turn); } }
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .ds-button, .ds-skeleton, .ds-spinner { animation: none; transition: none; }
+}
